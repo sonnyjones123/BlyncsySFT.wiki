@@ -1,4 +1,4 @@
-## Command Line Model Training
+## 💻 Command Line Model Training
 
 Run training directly from the command line:
 
@@ -16,7 +16,7 @@ This command:
 
 ***
 
-## Model Training Functions
+## 💪 Model Training Functions
 This package contains functions to train and validate whatever input model you use.
 
 ```python
@@ -29,7 +29,7 @@ from BlyncsySFT.models import custom_faster_rcnn
 
 ***
 
-### Define the project directory
+### 🪨 Define the project directory
 The project directory is where all the training data, annotations, logging, and model checkpoints will be stored. You can set this to any directory you prefer.
 
 ```python
@@ -38,7 +38,7 @@ project_dir = Path("../guardrail-damage/")
 
 ***
 
-### Custom Bounding Boxes and Normalization
+### ☐ Custom Bounding Boxes and Normalization
 You can run custom pipelines with models with custom bounding boxes and normalization values. This package also contains functions to parse and calculate those values for you.
 
 ```python
@@ -70,7 +70,7 @@ means, stds = custom_normalization(project_dir / "images" / "train")
 
 ***
 
-### Define the configuration settings for training
+### 📋 Define the configuration settings for training
 
 ```python
 cfg = {
@@ -110,7 +110,7 @@ cfg = {
 
 ***
 
-### Define the model you want to train
+### 🤖 Define the model you want to train
 The custom_faster_rcnn takes in multiple args to create the Faster R-CNN. It currently takes in the backbone name and the number of output classes as required arguments. This custom function takes focal loss parameters, custom anchor boxes, and a current model state path as optional inputs.
 
 ```python
@@ -124,7 +124,7 @@ model = custom_faster_rcnn(
 
 ***
 
-### Run the SFT training pipeline
+### 🎽 Run the SFT training pipeline
 
 ```python
 trained_model = run_training_pipeline(model, project_dir=project_dir, cfg=cfg, verbose=True)
@@ -160,7 +160,7 @@ Epoch [2/2] Total Loss: 8.0248, Avg Loss: 0.0845 - Time: 163.85 seconds
 
 ***
 
-### Save the fine-tuned model
+### 💾 Save the fine-tuned model
 
 ```python
 torch.save(trained_model.state_dict(), project_dir / "models" / "sft_model.pth")
@@ -168,7 +168,7 @@ torch.save(trained_model.state_dict(), project_dir / "models" / "sft_model.pth")
 
 ***
 
-### Running validation on the trained model
+### ✅ Running validation on the trained model
 
 ```python
 predictions = run_validation_pipeline(model, project_dir = project_dir, cfg = cfg)
