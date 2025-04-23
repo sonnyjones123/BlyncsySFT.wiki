@@ -1,7 +1,7 @@
-## Setting Up Your Environment
+## 💺 Setting Up Your Environment
 A couple of setup steps will help your training experience run smoothly.
 
-### Dataset Preparation and File Structure
+### 🧱 Dataset Preparation and File Structure
 1. **Prepare your dataset and project structure**: Ensure your dataset is in COCO format. The directory structure should look like this:
 
     ```pgsql
@@ -15,7 +15,7 @@ A couple of setup steps will help your training experience run smoothly.
     └── .env
     ```
 
-### Creating Environment File
+### 📁 Creating Environment File
 2. **Create a `.env` file**: This file should contain the following required and optional variables:
 
     ```bash
