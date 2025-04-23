@@ -1,3 +1,21 @@
+## Command Line Model Training
+
+Run training directly from the command line:
+
+```bash
+python -m blyncsysft train /path/to/your_project/ --verbose
+```
+
+This command:
+
+- Valdiates your .env file
+- Loads the dataset
+- Builds and trains the model
+- Logs the training process
+- Saves the model checkpoints
+
+***
+
 ## Model Training Functions
 This package contains functions to train and validate whatever input model you use.
 
