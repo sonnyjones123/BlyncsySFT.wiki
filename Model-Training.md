@@ -35,12 +35,14 @@ custom_boxes = custom_bounding_boxes(project_dir / "annotations" / "train_modifi
 ```
 
 *Output*<br>
-Average width: 140.69473757585698<br>
-Average height: 73.75164397791264<br>
-Average area: 14339.361019974305<br>
-Median aspect ratio: 1.7111929326156299<br>
-Anchor Sizes: [ 46.  59.  81. 118. 179.]<br>
-Ratios: [1.  1.5 2.  2.5 3. ]<be>
+```
+Average width: 140.69473757585698
+Average height: 73.75164397791264
+Average area: 14339.361019974305
+Median aspect ratio: 1.7111929326156299
+Anchor Sizes: [ 46.  59.  81. 118. 179.]
+Ratios: [1.  1.5 2.  2.5 3. ]
+```
 
 ```python
 # Calculating normalization values
@@ -110,32 +112,33 @@ model = custom_faster_rcnn(
 trained_model = run_training_pipeline(model, project_dir=project_dir, cfg=cfg, verbose=True)
 ```
 
-*Output*<br>
-===== Training Configuration =====<br>
-Training run: model01_example_sft<br>
-Loss function: focal loss<br>
-Alpha: 0.25<br>
-Gamma: 2.0<br>
-Learning rate: 0.001<br>
-Momentum: 0.9<br>
-Weight decay: 0.0001<br>
-Batch size: 16<br>
-Epochs: 2<br>
-Device: cuda<br>
-===================================<br>
+*Output*
+```
+===== Training Configuration =====
+Training run: model01_example_sft
+Loss function: focal loss
+Alpha: 0.25
+Gamma: 2.0
+Learning rate: 0.001
+Momentum: 0.9
+Weight decay: 0.0001
+Batch size: 16
+Epochs: 2
+Device: cuda
+===================================
 
-======== Transform Params =========<br>
-Mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]<br>
-===================================<br>
-loading annotations into memory...<br>
-Done (t=0.01s)<br>
-creating index...<br>
-index created!<br>
-Epoch 1/2: 100%|██████████| 95/95 [01:19<00:00,  1.20it/s, loss=0.0773]<br>
-Epoch [1/2] Total Loss: 22.3759, Avg Loss: 0.2355 - Time: 79.36 seconds<br>
-Epoch 2/2: 100%|██████████| 95/95 [01:23<00:00,  1.14it/s, loss=0.0823]<br>
-Epoch [2/2] Total Loss: 8.0248, Avg Loss: 0.0845 - Time: 163.85 seconds<br>
-
+======== Transform Params =========
+Mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]
+===================================
+loading annotations into memory...
+Done (t=0.01s)
+creating index...
+index created!
+Epoch 1/2: 100%|██████████| 95/95 [01:19<00:00,  1.20it/s, loss=0.0773]
+Epoch [1/2] Total Loss: 22.3759, Avg Loss: 0.2355 - Time: 79.36 seconds
+Epoch 2/2: 100%|██████████| 95/95 [01:23<00:00,  1.14it/s, loss=0.0823]
+Epoch [2/2] Total Loss: 8.0248, Avg Loss: 0.0845 - Time: 163.85 seconds
+```
 
 ***
 
@@ -154,56 +157,58 @@ predictions = run_validation_pipeline(model, project_dir = project_dir, cfg = cf
 ```
 
 *Output*<br>
-loading annotations into memory...<br>
-Done (t=0.22s)<br>
-creating index...<br>
-index created!<br>
-Processed 1/543 batches - Elapsed time: 2.51s<br>
-Processed 11/543 batches - Elapsed time: 12.64s<br>
-Processed 21/543 batches - Elapsed time: 15.38s<br>
-Processed 31/543 batches - Elapsed time: 18.17s<br>
-Processed 41/543 batches - Elapsed time: 20.95s<br>
-Processed 51/543 batches - Elapsed time: 23.76s<br>
-Processed 61/543 batches - Elapsed time: 26.56s<br>
-Processed 71/543 batches - Elapsed time: 29.34s<br>
-Processed 81/543 batches - Elapsed time: 32.09s<br>
-Processed 91/543 batches - Elapsed time: 34.85s<br>
-Processed 101/543 batches - Elapsed time: 37.62s<br>
-Processed 111/543 batches - Elapsed time: 40.38s<br>
-Processed 121/543 batches - Elapsed time: 43.15s<br>
-Processed 131/543 batches - Elapsed time: 45.92s<br>
-Processed 141/543 batches - Elapsed time: 48.69s<br>
-Processed 151/543 batches - Elapsed time: 51.45s<br>
-Processed 161/543 batches - Elapsed time: 54.22s<br>
-Processed 171/543 batches - Elapsed time: 57.00s<br>
-Processed 181/543 batches - Elapsed time: 59.80s<br>
-Processed 191/543 batches - Elapsed time: 62.75s<br>
-Processed 201/543 batches - Elapsed time: 65.55s<br>
-Processed 211/543 batches - Elapsed time: 68.53s<br>
-Processed 221/543 batches - Elapsed time: 71.43s<br>
-Processed 231/543 batches - Elapsed time: 74.48s<br>
-Processed 241/543 batches - Elapsed time: 77.41s<br>
-Processed 251/543 batches - Elapsed time: 80.23s<br>
-Processed 261/543 batches - Elapsed time: 83.14s<br>
-Processed 271/543 batches - Elapsed time: 86.05s<br>
-Processed 281/543 batches - Elapsed time: 88.94s<br>
-Processed 291/543 batches - Elapsed time: 91.89s<br>
-Processed 301/543 batches - Elapsed time: 94.72s<br>
-Processed 311/543 batches - Elapsed time: 97.52s<br>
-Processed 321/543 batches - Elapsed time: 100.29s<br>
-Processed 331/543 batches - Elapsed time: 103.21s<br>
-Processed 341/543 batches - Elapsed time: 106.11s<br>
-Processed 351/543 batches - Elapsed time: 108.89s<br>
-Processed 361/543 batches - Elapsed time: 111.76s<br>
-Processed 371/543 batches - Elapsed time: 114.55s<br>
-Processed 381/543 batches - Elapsed time: 117.35s<br>
-Processed 391/543 batches - Elapsed time: 120.13s<br>
-Processed 401/543 batches - Elapsed time: 122.92s<br>
-Processed 411/543 batches - Elapsed time: 125.73s<br>
-Processed 421/543 batches - Elapsed time: 128.50s<br>
-Processed 431/543 batches - Elapsed time: 131.37s<br>
-Processed 441/543 batches - Elapsed time: 134.15s<br>
-Processed 451/543 batches - Elapsed time: 136.94s<br>
-Processed 461/543 batches - Elapsed time: 139.86s<br>
-Processed 471/543 batches - Elapsed time: 142.64s<br>
-Processed 481/543 batches - Elapsed time: 145.42s<br>
+```
+loading annotations into memory...
+Done (t=0.22s)
+creating index...
+index created!
+Processed 1/543 batches - Elapsed time: 2.51s
+Processed 11/543 batches - Elapsed time: 12.64s
+Processed 21/543 batches - Elapsed time: 15.38s
+Processed 31/543 batches - Elapsed time: 18.17s
+Processed 41/543 batches - Elapsed time: 20.95s
+Processed 51/543 batches - Elapsed time: 23.76s
+Processed 61/543 batches - Elapsed time: 26.56s
+Processed 71/543 batches - Elapsed time: 29.34s
+Processed 81/543 batches - Elapsed time: 32.09s
+Processed 91/543 batches - Elapsed time: 34.85s
+Processed 101/543 batches - Elapsed time: 37.62s
+Processed 111/543 batches - Elapsed time: 40.38s
+Processed 121/543 batches - Elapsed time: 43.15s
+Processed 131/543 batches - Elapsed time: 45.92s
+Processed 141/543 batches - Elapsed time: 48.69s
+Processed 151/543 batches - Elapsed time: 51.45s
+Processed 161/543 batches - Elapsed time: 54.22s
+Processed 171/543 batches - Elapsed time: 57.00s
+Processed 181/543 batches - Elapsed time: 59.80s
+Processed 191/543 batches - Elapsed time: 62.75s
+Processed 201/543 batches - Elapsed time: 65.55s
+Processed 211/543 batches - Elapsed time: 68.53s
+Processed 221/543 batches - Elapsed time: 71.43s
+Processed 231/543 batches - Elapsed time: 74.48s
+Processed 241/543 batches - Elapsed time: 77.41s
+Processed 251/543 batches - Elapsed time: 80.23s
+Processed 261/543 batches - Elapsed time: 83.14s
+Processed 271/543 batches - Elapsed time: 86.05s
+Processed 281/543 batches - Elapsed time: 88.94s
+Processed 291/543 batches - Elapsed time: 91.89s
+Processed 301/543 batches - Elapsed time: 94.72s
+Processed 311/543 batches - Elapsed time: 97.52s
+Processed 321/543 batches - Elapsed time: 100.29s
+Processed 331/543 batches - Elapsed time: 103.21s
+Processed 341/543 batches - Elapsed time: 106.11s
+Processed 351/543 batches - Elapsed time: 108.89s
+Processed 361/543 batches - Elapsed time: 111.76s
+Processed 371/543 batches - Elapsed time: 114.55s
+Processed 381/543 batches - Elapsed time: 117.35s
+Processed 391/543 batches - Elapsed time: 120.13s
+Processed 401/543 batches - Elapsed time: 122.92s
+Processed 411/543 batches - Elapsed time: 125.73s
+Processed 421/543 batches - Elapsed time: 128.50s
+Processed 431/543 batches - Elapsed time: 131.37s
+Processed 441/543 batches - Elapsed time: 134.15s
+Processed 451/543 batches - Elapsed time: 136.94s
+Processed 461/543 batches - Elapsed time: 139.86s
+Processed 471/543 batches - Elapsed time: 142.64s
+Processed 481/543 batches - Elapsed time: 145.42s
+```
