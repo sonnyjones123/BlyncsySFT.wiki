@@ -48,7 +48,7 @@ plot_saliency_bbox(model, image, target, save_path = None)
 ```
 
 *Output*<br>
-![image80791_generate_box](https://github.com/user-attachments/assets/fcad74b6-12b9-4862-8fb4-6e7f066faf21)
+![image80791_generate_box](https://github.com/user-attachments/assets/8af29e12-b62e-4b9c-9669-d8789d9efa14)
 
 ***
 
